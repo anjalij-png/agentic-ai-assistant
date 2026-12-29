@@ -1,0 +1,68 @@
+﻿openapi: 3.0.3
+info:
+  title: Groq Ask Question API
+  version: 1.0.0
+  description: Ask questions using the Groq AI backend.
+
+servers:
+  - url: https://xkrvncq4-8000.inc1.devtunnels.ms
+
+paths:
+  /api/v1/chat:
+    post:
+      operationId: ask_question
+      summary: Ask Question
+      description: Send a question to the Groq AI assistant.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+                - use_tools
+              properties:
+                message:
+                  type: string
+                  description: Question provided by the user
+                conversation_id:
+                  type: string
+                  nullable: true
+                temperature:
+                  type: number
+                  default: 0.3
+                max_tokens:
+                  type: integer
+                  default: 512
+                use_tools:
+                  type: boolean
+                  enum:
+                    - false
+                  default: false
+      responses:
+        '200':
+          description: Successful AI response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversation_id:
+                    type: string
+                  message:
+                    type: string
+                  model:
+                    type: string
+                  tool_calls:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+        '422':
+          description: Invalid request
+        '500':
+          description: Internal server error
+        '502':
+          description: AI provider error
+

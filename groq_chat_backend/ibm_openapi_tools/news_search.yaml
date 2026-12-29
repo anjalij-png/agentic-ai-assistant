@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: News Search
+  version: 1.0.0
+servers:
+- url: https://xkrvncq4-8000.inc1.devtunnels.ms
+paths:
+  /api/v1/tools/news_search/execute:
+    post:
+      summary: News Search
+      description: Search recent news headlines.
+      operationId: news_search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - arguments
+              properties:
+                arguments:
+                  type: object
+                  properties:
+                    query:
+                      type: string
+                    limit:
+                      type: integer
+                      default: 5
+                  required:
+                  - query
+                  additionalProperties: false
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                properties:
+                  tool:
+                    type: string
+                  result: {}
+                type: object
+                required:
+                - tool
+                - result
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                properties:
+                  detail:
+                    items:
+                      properties:
+                        loc:
+                          items:
+                            anyOf:
+                            - type: string
+                            - type: integer
+                          type: array
+                        msg:
+                          type: string
+                        type:
+                          type: string
+                        input: {}
+                        ctx:
+                          type: object
+                      type: object
+                      required:
+                      - loc
+                      - msg
+                      - type
+                    type: array
+                type: object

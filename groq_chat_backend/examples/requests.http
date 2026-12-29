@@ -1,0 +1,27 @@
+### Health
+GET http://127.0.0.1:8000/health
+
+### Chat (requires GROQ_API_KEY)
+POST http://127.0.0.1:8000/api/v1/chat
+Content-Type: application/json
+
+{
+  "message": "Calculate 18% of 2450 and explain the result.",
+  "use_tools": true
+}
+
+### Tool execution
+POST http://127.0.0.1:8000/api/v1/tools/calculator/execute
+Content-Type: application/json
+
+{"arguments": {"expression": "18 * 2450 / 100"}}
+
+### Upload text file
+POST http://127.0.0.1:8000/api/v1/files/upload
+Content-Type: multipart/form-data
+
+### Save memory
+PUT http://127.0.0.1:8000/api/v1/memory
+Content-Type: application/json
+
+{"key": "preferred_language", "value": "English"}

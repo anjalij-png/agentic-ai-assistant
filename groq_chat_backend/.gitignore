@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+build/
+dist/
+data/
+uploads/
+*.db
+*.sqlite3
+*.log
+*.pem
+*.key
+
+# Downloaded AI models
+/models/
+
+# Model weights
+*.bin
+*.safetensors
+*.onnx

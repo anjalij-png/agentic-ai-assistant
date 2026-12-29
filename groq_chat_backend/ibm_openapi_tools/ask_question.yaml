@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: Ask Question
+  version: 1.0.0
+servers:
+- url: https://xkrvncq4-8000.inc1.devtunnels.ms
+paths:
+  /api/v1/chat:
+    post:
+      summary: Send a chat message
+      description: Create or continue a conversation.
+      operationId: ask_question
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                message:
+                  type: string
+                  maxLength: 100000
+                  minLength: 1
+                conversation_id:
+                  type: string
+                  nullable: true
+                temperature:
+                  type: number
+                  maximum: 2.0
+                  minimum: 0.0
+                  default: 0.3
+                max_tokens:
+                  type: integer
+                  maximum: 32768.0
+                  minimum: 1.0
+                  default: 1024
+                use_tools:
+                  type: boolean
+                  default: false
+                  enum:
+                  - false
+              type: object
+              required:
+              - message
+              - use_tools
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                properties:
+                  conversation_id:
+                    type: string
+                  message:
+                    type: string
+                  model:
+                    type: string
+                  tool_calls:
+                    items:
+                      additionalProperties: true
+                      type: object
+                    type: array
+                    default: []
+                type: object
+                required:
+                - conversation_id
+                - message
+                - model
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                properties:
+                  detail:
+                    items:
+                      properties:
+                        loc:
+                          items:
+                            anyOf:
+                            - type: string
+                            - type: integer
+                          type: array
+                        msg:
+                          type: string
+                        type:
+                          type: string
+                        input: {}
+                        ctx:
+                          type: object
+                      type: object
+                      required:
+                      - loc
+                      - msg
+                      - type
+                    type: array
+                type: object

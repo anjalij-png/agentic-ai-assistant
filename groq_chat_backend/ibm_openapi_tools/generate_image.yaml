@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: Generate Image
+  version: 1.0.0
+servers:
+- url: https://xkrvncq4-8000.inc1.devtunnels.ms
+paths:
+  /api/v1/images/generate:
+    post:
+      summary: Generate an image through configured image provider
+      description: Generate an image using the separately configured OpenAI-compatible
+        image provider.
+      operationId: generate_image
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                prompt:
+                  type: string
+                  maxLength: 4000
+                  minLength: 1
+                size:
+                  type: string
+                  enum:
+                  - 512x512
+                  default: 512x512
+              type: object
+              required:
+              - prompt
+              - size
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                properties:
+                  provider:
+                    type: string
+                  model:
+                    type: string
+                  image_url:
+                    type: string
+                    nullable: true
+                  revised_prompt:
+                    type: string
+                    nullable: true
+                  local_path:
+                    type: string
+                    nullable: true
+                type: object
+                required:
+                - provider
+                - model
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                properties:
+                  detail:
+                    items:
+                      properties:
+                        loc:
+                          items:
+                            anyOf:
+                            - type: string
+                            - type: integer
+                          type: array
+                        msg:
+                          type: string
+                        type:
+                          type: string
+                        input: {}
+                        ctx:
+                          type: object
+                      type: object
+                      required:
+                      - loc
+                      - msg
+                      - type
+                    type: array
+                type: object

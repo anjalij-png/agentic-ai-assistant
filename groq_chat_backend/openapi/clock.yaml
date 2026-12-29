@@ -1,0 +1,51 @@
+
+openapi: 3.0.3
+info:
+  title: Clock API
+  version: 1.0.0
+  description: Retrieve the current date and time for a timezone.
+
+servers:
+  - url: https://xkrvncq4-8000.inc1.devtunnels.ms
+
+paths:
+  /api/v1/tools/clock/execute:
+    post:
+      operationId: clock
+      summary: Get Current Date and Time
+      description: Retrieve the current date and time using an IANA timezone.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - arguments
+              properties:
+                arguments:
+                  type: object
+                  properties:
+                    timezone:
+                      type: string
+                      default: UTC
+                      description: Valid IANA timezone.
+                      example: Asia/Kolkata
+                  additionalProperties: false
+      responses:
+        '200':
+          description: Date and time retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tool:
+                    type: string
+                  result: {}
+        '400':
+          description: Invalid timezone
+        '404':
+          description: Tool not found
+        '422':
+          description: Invalid request

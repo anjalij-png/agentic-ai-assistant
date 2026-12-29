@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Upload File
+  version: 1.0.0
+servers:
+- url: https://xkrvncq4-8000.inc1.devtunnels.ms
+paths:
+  /api/v1/files/upload:
+    post:
+      summary: Upload a supported file
+      description: Upload PDF, DOCX, TXT, CSV or supported image files to local storage.
+      operationId: upload_file
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              properties:
+                file:
+                  type: string
+                  format: binary
+              type: object
+              required:
+              - file
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                properties:
+                  file_id:
+                    type: string
+                  filename:
+                    type: string
+                  content_type:
+                    type: string
+                  size_bytes:
+                    type: integer
+                  stored_path:
+                    type: string
+                type: object
+                required:
+                - file_id
+                - filename
+                - content_type
+                - size_bytes
+                - stored_path
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                properties:
+                  detail:
+                    items:
+                      properties:
+                        loc:
+                          items:
+                            anyOf:
+                            - type: string
+                            - type: integer
+                          type: array
+                        msg:
+                          type: string
+                        type:
+                          type: string
+                        input: {}
+                        ctx:
+                          type: object
+                      type: object
+                      required:
+                      - loc
+                      - msg
+                      - type
+                    type: array
+                type: object

@@ -1,0 +1,52 @@
+
+openapi: 3.0.3
+info:
+  title: Calculator API
+  version: 1.0.0
+  description: Perform arithmetic calculations using the backend.
+
+servers:
+  - url: https://xkrvncq4-8000.inc1.devtunnels.ms
+
+paths:
+  /api/v1/tools/calculator/execute:
+    post:
+      operationId: calculator
+      summary: Calculator
+      description: Calculate arithmetic expressions accurately.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - arguments
+              properties:
+                arguments:
+                  type: object
+                  required:
+                    - expression
+                  properties:
+                    expression:
+                      type: string
+                      description: Arithmetic expression to evaluate.
+                      example: "(7856 * 932) / 17"
+                  additionalProperties: false
+      responses:
+        '200':
+          description: Calculation successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tool:
+                    type: string
+                  result: {}
+        '400':
+          description: Invalid arithmetic expression
+        '404':
+          description: Tool not found
+        '422':
+          description: Invalid request

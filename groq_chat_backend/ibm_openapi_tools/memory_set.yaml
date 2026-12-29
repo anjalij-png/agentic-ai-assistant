@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: Memory Set
+  version: 1.0.0
+servers:
+- url: https://xkrvncq4-8000.inc1.devtunnels.ms
+paths:
+  /api/v1/memory:
+    put:
+      summary: Create or update a memory item
+      description: Create or replace one key/value memory item.
+      operationId: memory_set
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                key:
+                  type: string
+                  maxLength: 200
+                  minLength: 1
+                value:
+                  type: string
+                  maxLength: 10000
+                  minLength: 1
+              type: object
+              required:
+              - key
+              - value
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                properties:
+                  detail:
+                    items:
+                      properties:
+                        loc:
+                          items:
+                            anyOf:
+                            - type: string
+                            - type: integer
+                          type: array
+                        msg:
+                          type: string
+                        type:
+                          type: string
+                        input: {}
+                        ctx:
+                          type: object
+                      type: object
+                      required:
+                      - loc
+                      - msg
+                      - type
+                    type: array
+                type: object
